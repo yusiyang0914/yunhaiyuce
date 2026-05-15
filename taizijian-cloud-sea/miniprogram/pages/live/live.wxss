@@ -1,0 +1,28 @@
+/* pages/live/live.wxss */
+.page { padding: 24rpx; }
+
+.live-card, .about-card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0,0,0,0.06);
+}
+.live-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24rpx; }
+.live-title { font-weight: 700; font-size: 32rpx; color: #1f2937; }
+.live-sub { font-size: 22rpx; color: #9ca3af; }
+
+.empty-state { text-align: center; padding: 80rpx 0 40rpx; }
+.empty-icon { font-size: 96rpx; display: block; margin-bottom: 24rpx; }
+.empty-text { font-size: 30rpx; color: #9ca3af; font-weight: 600; }
+.empty-sub { font-size: 26rpx; color: #d1d5db; margin-top: 8rpx; }
+
+.guide-title { font-weight: 700; font-size: 32rpx; color: #1f2937; margin-bottom: 24rpx; }
+.safety-list { display: flex; flex-direction: column; gap: 16rpx; }
+.safety-item { font-size: 28rpx; color: #4b5563; line-height: 1.5; display: flex; align-items: flex-start; gap: 12rpx; }
+.safety-item::before { content: ''; display: none; }
+
+.about-card { background: linear-gradient(135deg, #f5f3ff, #eef2ff); border: 1rpx solid #c7d2fe; }
+.about-title { font-weight: 700; font-size: 30rpx; color: #4338ca; margin-bottom: 16rpx; }
+.about-text { font-size: 26rpx; color: #4b5563; line-height: 1.6; margin-bottom: 12rpx; }
+.about-link { font-size: 26rpx; color: #6366f1; margin-top: 16rpx; }

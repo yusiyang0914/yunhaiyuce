@@ -1,0 +1,204 @@
+<!-- pages/weather/weather.wxml -->
+<view class="page">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <view class="location-row">
+      <text class="location-icon">📍</text>
+      <text class="location-name">太子尖</text>
+      <text class="location-tag">浙江杭州 | 1557m</text>
+    </view>
+  </view>
+
+  <!-- 加载中 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-ring"></view>
+    <text class="loading-text">正在加载数据...</text>
+  </view>
+
+  <block wx:else>
+    <!-- 云海概率 + 可观测性 -->
+    <view class="cards-row">
+      <view class="card-pink">
+        <view class="big-num-label">云海概率</view>
+        <view class="big-num">{{probValue}}</view>
+        <view class="stars">{{probStars}}</view>
+        <view class="big-num-footer">云顶低于1489m的概率</view>
+      </view>
+      <view class="card-green">
+        <view class="big-num-label">可观测性</view>
+        <view class="big-num">{{observLevel}}</view>
+        <view class="big-num-unit">级</view>
+        <view class="big-num-footer">能见度+云量综合</view>
+      </view>
+    </view>
+
+    <!-- 降雨提示 -->
+    <view wx:if="{{rainAlert}}" class="card-orange">
+      <view class="flex-row">
+        <text class="alert-icon">{{rainAlert.icon}}</text>
+        <view class="alert-body">
+          <view class="alert-title">{{rainAlert.title}}</view>
+          <view class="alert-desc">{{rainAlert.desc}}</view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 云海因子评分 -->
+    <view class="factor-card">
+      <view class="section-title">云海概率因子</view>
+
+      <!-- 风力 -->
+      <view class="factor-item">
+        <view class="factor-label">
+          <text class="emoji">🌬️</text>
+          <text>风力条件</text>
+          <text class="weight-tag">权重 25%</text>
+          <text class="score-val">{{windScoreVal}}</text>
+        </view>
+        <view class="score-bar"><view class="score-bar-fill" style="width:{{windScore}}%"></view></view>
+        <view class="factor-desc">{{windDesc}}</view>
+      </view>
+
+      <!-- 湿度 -->
+      <view class="factor-item">
+        <view class="factor-label">
+          <text class="emoji">💧</text>
+          <text>湿度条件</text>
+          <text class="weight-tag">权重 25%</text>
+          <text class="score-val">{{humidityScoreVal}}</text>
+        </view>
+        <view class="score-bar"><view class="score-bar-fill" style="width:{{humidityScore}}%"></view></view>
+        <view class="factor-desc">{{humidityDesc}}</view>
+      </view>
+
+      <!-- 温差 -->
+      <view class="factor-item">
+        <view class="factor-label">
+          <text class="emoji">🌡️</text>
+          <text>温差条件</text>
+          <text class="weight-tag">权重 25%</text>
+          <text class="score-val">{{tempScoreVal}}</text>
+        </view>
+        <view class="score-bar"><view class="score-bar-fill" style="width:{{tempScore}}%"></view></view>
+        <view class="factor-desc">{{tempDesc}}</view>
+      </view>
+
+      <!-- 云层 -->
+      <view class="factor-item">
+        <view class="factor-label">
+          <text class="emoji">☁️</text>
+          <text>云层条件</text>
+          <text class="weight-tag">权重 25%</text>
+          <text class="score-val">{{cloudScoreVal}}</text>
+        </view>
+        <view class="score-bar"><view class="score-bar-fill" style="width:{{cloudScore}}%"></view></view>
+        <view class="factor-desc">{{cloudDesc}}</view>
+      </view>
+    </view>
+
+    <!-- 云海条件实时监控 -->
+    <view class="factor-card">
+      <view class="section-header">
+        <view class="section-title">🌤️ 云海条件实时监控</view>
+        <text class="update-time">{{updateTime}}</text>
+      </view>
+      <view class="section-tip">判断现在太子尖能不能看到云海：云层在1489m以下=能看到云海！</view>
+
+      <!-- 三个状态卡 -->
+      <view class="cloud-status-row">
+        <view class="cloud-status-card blue">
+          <view class="cs-label">☁️ 云底高度</view>
+          <view class="cs-value">{{cloudBottom}}</view>
+          <view class="cs-unit">米</view>
+        </view>
+        <view class="cloud-status-card purple">
+          <view class="cs-label">☁️ 云顶高度</view>
+          <view class="cs-value">{{cloudTop}}</view>
+          <view class="cs-unit">米</view>
+        </view>
+        <view class="cloud-status-card green">
+          <view class="cs-label">⛰️ 云海条件</view>
+          <view class="cs-value">{{cloudCondition}}</view>
+          <view class="cs-unit">{{cloudConditionDesc}}</view>
+        </view>
+      </view>
+
+      <!-- 云层分布文字说明 -->
+      <view class="cloud-layers-list">
+        <view class="cloud-layers-title">📊 云层分布（逐小时）</view>
+        <view class="cloud-layers-grid">
+          <view wx:for="{{hourlyList}}" wx:key="index" class="cloud-layer-item">
+            <text class="cl-time">{{item.time}}</text>
+            <view class="cl-bar-wrap">
+              <view class="cl-bar" style="height:{{item.cloudLow}}%"></view>
+            </view>
+          </view>
+        </view>
+        <view class="legend-row">
+          <view class="legend-item"><view class="legend-dot" style="background:#1f2937"></view>厚云</view>
+          <view class="legend-item"><view class="legend-dot" style="background:#9ca3af"></view>薄云</view>
+          <view class="legend-item">⬇️ 红线=太子尖山顶1489m</view>
+        </view>
+      </view>
+
+      <!-- 快速解读 -->
+      <view class="read-guide">
+        <view class="read-guide-title">📖 10秒看懂这个图</view>
+        <view class="guide-row"><text class="guide-icon green">✅</text><text>完美：柱子&lt;红线=云顶&lt;1489m，能看到云海</text></view>
+        <view class="guide-row"><text class="guide-icon yellow">⚠️</text><text>有概率：柱子部分&lt;红线，有时能看到</text></view>
+        <view class="guide-row"><text class="guide-icon red">❌</text><text>无云海：柱子&gt;红线=人在云里全是雾</text></view>
+      </view>
+
+      <view class="data-source">🌍 数据来源：欧洲ECMWF + 和风天气 | 每4小时自动更新</view>
+    </view>
+
+    <!-- 近24小时逐小时数据 -->
+    <view class="factor-card">
+      <view class="section-title">📊 近24小时逐小时数据</view>
+      <scroll-view scroll-x class="table-scroll">
+        <view class="table-inner">
+          <!-- 表头 -->
+          <view class="table-row header-row">
+            <view class="table-label header-label">时间</view>
+            <view wx:for="{{hourlyList}}" wx:key="index" class="table-cell header-cell">{{item.time}}</view>
+          </view>
+          <!-- 天气 -->
+          <view class="table-row">
+            <view class="table-label blue-label">天气</view>
+            <view wx:for="{{hourlyList}}" wx:key="index" class="table-cell">{{item.weather}}</view>
+          </view>
+          <!-- 温度 -->
+          <view class="table-row bg-row">
+            <view class="table-label orange-label">温度</view>
+            <view wx:for="{{hourlyList}}" wx:key="index" class="table-cell orange">{{item.temp}}</view>
+          </view>
+          <!-- 湿度 -->
+          <view class="table-row">
+            <view class="table-label blue-label">湿度</view>
+            <view wx:for="{{hourlyList}}" wx:key="index" class="table-cell blue">{{item.humidity}}</view>
+          </view>
+          <!-- 风速 -->
+          <view class="table-row bg-row">
+            <view class="table-label purple-label">风速</view>
+            <view wx:for="{{hourlyList}}" wx:key="index" class="table-cell purple">{{item.wind}}</view>
+          </view>
+          <!-- 风向 -->
+          <view class="table-row">
+            <view class="table-label">风向</view>
+            <view wx:for="{{hourlyList}}" wx:key="index" class="table-cell">{{item.windDir}}</view>
+          </view>
+          <!-- 能见度 -->
+          <view class="table-row bg-row">
+            <view class="table-label green-label">能见度</view>
+            <view wx:for="{{hourlyList}}" wx:key="index" class="table-cell green">{{item.visibility}}</view>
+          </view>
+          <!-- 降水 -->
+          <view class="table-row">
+            <view class="table-label green-label">降水</view>
+            <view wx:for="{{hourlyList}}" wx:key="index" class="table-cell green">{{item.rain}}</view>
+          </view>
+        </view>
+      </scroll-view>
+    </view>
+  </block>
+</view>

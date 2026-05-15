@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+*.pyo
+*.db
+*.tar.gz
+*.log
+.DS_Store
+miniprogram/packageA/
+node_modules/
+.venv/
+venv/

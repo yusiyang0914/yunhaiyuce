@@ -1,0 +1,36 @@
+<!-- pages/live/live.wxml -->
+<view class="page">
+  <!-- 最新云海实况 -->
+  <view class="live-card">
+    <view class="live-header">
+      <view class="live-title">📸 最新云海实况</view>
+      <text class="live-sub">用户上传</text>
+    </view>
+    <view class="empty-state">
+      <text class="empty-icon">📭</text>
+      <view class="empty-text">暂无用户反馈</view>
+      <view class="empty-sub">期待您的第一手实况分享！</view>
+    </view>
+  </view>
+
+  <!-- 上山安全提示 -->
+  <view class="live-card">
+    <view class="guide-title">⚠️ 上山安全提示</view>
+    <view class="safety-list">
+      <view class="safety-item">• 凌晨上山必须带头灯，不要走野路</view>
+      <view class="safety-item">• 山顶风大温度低，一定要带防风外套</view>
+      <view class="safety-item">• 雨后路滑，注意脚下，穿防滑登山鞋</view>
+      <view class="safety-item">• 带保温杯和热水，山顶没有补给</view>
+      <view class="safety-item">• 手机提前下好离线轨迹，山顶信号弱</view>
+      <view class="safety-item">• 体力一般的建议凌晨3点半出发</view>
+    </view>
+  </view>
+
+  <!-- 关于我们 -->
+  <view class="about-card">
+    <view class="about-title">🌸 关于太子尖云海预测</view>
+    <view class="about-text">基于欧洲ECMWF气象模型 + 和风天气国内校正，V6预测引擎实时计算太子尖云海概率。</view>
+    <view class="about-text">数据每4小时自动更新，由太子尖云海预测系统驱动。</view>
+    <view class="about-link">🌐 cloud.huahua.cyou</view>
+  </view>
+</view>

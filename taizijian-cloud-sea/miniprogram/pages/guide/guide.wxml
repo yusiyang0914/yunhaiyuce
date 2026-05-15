@@ -1,0 +1,142 @@
+<!-- pages/guide/guide.wxml -->
+<scroll-view scroll-y class="guide-page">
+  <!-- 云海是什么 -->
+  <view class="guide-card">
+    <view class="guide-title">☁️ 云海是什么？</view>
+    <view class="guide-text">云海是一种自然现象，指在一定条件下形成的云层，且云顶高度低于山顶高度。当人们在高山之巅俯视云层时，看到的是漫无边际的云，如临大海之滨，波起峰涌，故称云海。</view>
+    <view class="info-box blue">
+      <view class="info-title">💡 太子尖云海特点</view>
+      <view class="info-item">• 海拔1557m，位于浙西山谷之间</view>
+      <view class="info-item">• 水汽从山谷凝结上升，容易形成大面积云海</view>
+      <view class="info-item">• 雨后初晴概率最高，尤其是春秋季节</view>
+    </view>
+  </view>
+
+  <!-- 云海形成4大条件 -->
+  <view class="guide-card">
+    <view class="guide-title">🌊 云海形成的4大条件</view>
+    <view class="condition-list">
+      <view class="condition-item blue-bg">
+        <text class="condition-emoji">💧</text>
+        <view class="condition-body">
+          <view class="condition-name">充足的水汽</view>
+          <view class="condition-desc">前一日有雨，或连续阴天，空气湿度达到90%以上。这是云海形成的物质基础。</view>
+        </view>
+      </view>
+      <view class="condition-item green-bg">
+        <text class="condition-emoji">🌡️</text>
+        <view class="condition-body">
+          <view class="condition-name">逆温层存在</view>
+          <view class="condition-desc">夜间降温明显，地面温度低于高空，形成逆温层，云被"盖"在下面不会向上扩散。</view>
+        </view>
+      </view>
+      <view class="condition-item purple-bg">
+        <text class="condition-emoji">🌬️</text>
+        <view class="condition-body">
+          <view class="condition-name">风力适中</view>
+          <view class="condition-desc">风速2-3级最佳，既能把云吹到一起，又不会把云吹散。风力太大云海就散了。</view>
+        </view>
+      </view>
+      <view class="condition-item orange-bg">
+        <text class="condition-emoji">⛰️</text>
+        <view class="condition-body">
+          <view class="condition-name">地形条件</view>
+          <view class="condition-desc">太子尖三面环山，只有东边开口，来自东南方向的水汽容易在山谷堆积，形成云海。</view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 观赏攻略 -->
+  <view class="guide-card">
+    <view class="guide-title">🗺️ 太子尖观赏攻略</view>
+    <view class="strategy-list">
+      <view class="strategy-item red-border">
+        <view class="strategy-name">📍 最佳观赏点</view>
+        <view class="strategy-desc">太子尖主峰东侧岩石平台 → 视野开阔，能看到整个山谷云海，是拍照的最佳机位</view>
+      </view>
+      <view class="strategy-item blue-border">
+        <view class="strategy-name">🚗 交通路线</view>
+        <view class="strategy-desc">杭州出发 → 杭瑞高速 → 龙岗出口 → 209省道 → 华浪线 → 太子尖停车场（车程约2.5小时）</view>
+      </view>
+      <view class="strategy-item green-border">
+        <view class="strategy-name">🥾 登山路线</view>
+        <view class="strategy-desc">停车场到山顶约1.2km，爬升400m，正常速度约40分钟。路况良好，石阶+土路。</view>
+      </view>
+      <view class="strategy-item purple-border">
+        <view class="strategy-name">🎒 装备建议</view>
+        <view class="strategy-desc">头灯必备（凌晨上山）、防风外套（山顶温差大）、登山杖、保温杯热水、手套（冬天）、相机</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 常见误区 -->
+  <view class="guide-card">
+    <view class="guide-title">❌ 常见误区</view>
+    <view class="myth-item">
+      <view class="myth-wrong">✗ 误区：有雾就有云海</view>
+      <view class="myth-correct">✓ 正确：有雾说明水汽充足，但还需要有逆温层把云压在下面。如果云顶比山顶还高，你就在云里什么都看不到。</view>
+    </view>
+    <view class="myth-item">
+      <view class="myth-wrong">✗ 误区：晴天一定能看到云海</view>
+      <view class="myth-correct">✓ 正确：晴天说明没有云，自然也没有云海。云海最佳是"雨后天晴"，地面湿润水汽充足，同时高空是晴天，云被压在下面。</view>
+    </view>
+  </view>
+
+  <!-- V6预测模型 -->
+  <view class="guide-card">
+    <view class="guide-title">🧮 V6预测模型说明</view>
+    <view class="formula-box">
+      <view class="formula-title">📊 核心公式（V6最终版）</view>
+      <view class="formula-text">云海总分 = 水汽×45% + 云层×25% + 能见度×8% + 风力×12% + 温差×10%</view>
+    </view>
+
+    <view class="score-grid">
+      <view class="score-cell">
+        <view class="score-cell-title">💧 水汽条件 (45%)</view>
+        <view>前一日有雨+当日湿度＞80% → 45分</view>
+        <view>前日有雨 OR 湿度＞80% → 38分</view>
+        <view>无雨+湿度70-80% → 28分</view>
+        <view>无雨+湿度＜70% → 0分</view>
+      </view>
+      <view class="score-cell">
+        <view class="score-cell-title">☁️ 云层高度 (25%)</view>
+        <view>云顶＜900m → 25分</view>
+        <view>900m≤云顶＜1200m → 20分</view>
+        <view>1200m≤云顶＜1500m → 12分</view>
+        <view>1500m≤云顶＜2000m → 5分</view>
+      </view>
+      <view class="score-cell">
+        <view class="score-cell-title">🍃 风力条件 (12%)</view>
+        <view>平均风速＜8km/h → 12分</view>
+        <view>8km/h≤风速＜12km/h → 8分</view>
+        <view>12km/h≤风速＜20km/h → 4分</view>
+      </view>
+      <view class="score-cell">
+        <view class="score-cell-title">🌡️ 温差条件 (10%)</view>
+        <view>温差＞10℃ → 10分</view>
+        <view>7℃＜温差≤10℃ → 7分</view>
+        <view>温差≤7℃ → 0分</view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 高级判断 -->
+  <view class="guide-card purple-bg-card">
+    <view class="guide-title">✨ V6高级判断功能</view>
+    <view class="adv-grid">
+      <view class="adv-item green-adv">✅ 有逆温层 → +5分</view>
+      <view class="adv-item green-adv">✅ 高压稳定控制 → +5分</view>
+      <view class="adv-item red-adv">❌ 低压/变压天气 → -5分</view>
+      <view class="adv-item yellow-adv">⚠️ 阵风＞30km/h → -4分</view>
+    </view>
+  </view>
+
+  <!-- 双数据源 -->
+  <view class="guide-card green-bg-card">
+    <view class="guide-title">🌍 双数据源加权融合</view>
+    <view class="source-item">• <text class="bold">和风天气 60% 权重</text>：中国区域权威数据</view>
+    <view class="source-item">• <text class="bold">Open-Meteo 40% 权重</text>：全球模型，多层气压数据</view>
+    <view class="source-item">• 云层高度由Open-Meteo提供（和风无此项）</view>
+  </view>
+</scroll-view>

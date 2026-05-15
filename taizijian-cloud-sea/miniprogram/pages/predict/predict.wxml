@@ -1,0 +1,68 @@
+<!-- pages/predict/predict.wxml -->
+<view class="page">
+  <!-- 7天预报列表 -->
+  <view class="forecast-list">
+    <view wx:for="{{forecastList}}" wx:key="date"
+      class="day-card {{index === selectedDay ? 'selected' : ''}}"
+      bindtap="loadDayDetail" data-idx="{{index}}">
+      <view class="day-name">{{item.weekday}}</view>
+      <view class="day-date">{{item.date.substring(5)}}</view>
+      <view class="day-score {{item.scoreColor}}">{{item.total_score}}</view>
+      <view class="day-tag {{item.tagText === '推荐' ? 'tag-green' : item.tagText === '观望' ? 'tag-yellow' : 'tag-red'}}">{{item.tagText}}</view>
+    </view>
+  </view>
+
+  <!-- 汇总 -->
+  <view wx:if="{{summary}}" class="summary-card">
+    <text class="summary-text">{{summary}}</text>
+  </view>
+
+  <!-- 最佳观赏窗口 -->
+  <view wx:if="{{bestWindows.length > 0}}" class="window-card">
+    <view class="window-title">⏰ 最佳观赏窗口</view>
+    <view wx:for="{{bestWindows}}" wx:key="index" class="window-item">
+      <text class="window-icon">🌄</text>
+      <text>{{item.start}} - {{item.end}}</text>
+      <text class="window-humidity">湿度 {{item.humidity}}%</text>
+    </view>
+  </view>
+
+  <!-- 加载提示 -->
+  <view wx:if="{{loading}}" class="loading-wrap">
+    <view class="loading-ring"></view>
+    <text class="loading-text">加载中...</text>
+  </view>
+
+  <!-- 逐小时数据 -->
+  <view wx:if="{{hourlyList.length > 0}}" class="factor-card">
+    <view class="section-title">📊 逐小时详细数据</view>
+    <scroll-view scroll-x class="table-scroll">
+      <view class="table-inner">
+        <view class="table-row header-row">
+          <view class="table-label header-label">时间</view>
+          <view wx:for="{{hourlyList}}" wx:key="index" class="table-cell header-cell">{{item.time}}</view>
+        </view>
+        <view class="table-row">
+          <view class="table-label">天气</view>
+          <view wx:for="{{hourlyList}}" wx:key="index" class="table-cell">{{item.weather}}</view>
+        </view>
+        <view class="table-row bg-row">
+          <view class="table-label orange-label">温度</view>
+          <view wx:for="{{hourlyList}}" wx:key="index" class="table-cell orange">{{item.temp}}</view>
+        </view>
+        <view class="table-row">
+          <view class="table-label blue-label">湿度</view>
+          <view wx:for="{{hourlyList}}" wx:key="index" class="table-cell blue">{{item.humidity}}</view>
+        </view>
+        <view class="table-row bg-row">
+          <view class="table-label purple-label">风速</view>
+          <view wx:for="{{hourlyList}}" wx:key="index" class="table-cell purple">{{item.wind}}</view>
+        </view>
+        <view class="table-row">
+          <view class="table-label green-label">降水</view>
+          <view wx:for="{{hourlyList}}" wx:key="index" class="table-cell green">{{item.rain}}</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

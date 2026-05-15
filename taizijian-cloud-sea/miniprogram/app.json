@@ -1,0 +1,31 @@
+{
+  "pages": [
+    "pages/weather/weather",
+    "pages/predict/predict",
+    "pages/guide/guide",
+    "pages/live/live"
+  ],
+  "window": {
+    "navigationBarBackgroundColor": "#ffffff",
+    "navigationBarTitleText": "云海预报",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f3f4f6",
+    "backgroundTextStyle": "dark",
+    "enablePullDownRefresh": true,
+    "onReachBottomDistance": 50
+  },
+  "tabBar": {
+    "color": "#6b7280",
+    "selectedColor": "#6366f1",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/weather/weather", "text": "实时天气" },
+      { "pagePath": "pages/predict/predict", "text": "云海预测" },
+      { "pagePath": "pages/guide/guide", "text": "云海百科" },
+      { "pagePath": "pages/live/live", "text": "实况" }
+    ]
+  },
+  "sitemapLocation": "sitemap.json",
+  "style": "v2"
+}
